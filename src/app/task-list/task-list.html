@@ -1,12 +1,25 @@
+<h2>Mes tâches</h2>
 <p>{{ count() }} tâche(s)</p>
+
+<input [(ngModel)]="query" placeholder="Rechercher une tâche" />
+<p>Recherche : {{ query() }}</p>
+
 <button (click)="add()">Ajouter une tâche</button>
 <button (click)="clear()">Tout vider</button>
+<button (click)="showHelp.set(true)">Aide</button>
 
-@if (tasks().length === 0) {
+@if (showHelp()) {
+  <app-modal (closed)="showHelp.set(false)">
+    <span modal-title>Aide TaskFlow</span>
+    <p>Clique sur « Terminer » pour valider une tâche.</p>
+  </app-modal>
+}
+
+@if (filteredTasks().length === 0) {
   <p class="empty">Aucune tâche pour l'instant</p>
 } @else {
   <div class="list">
-    @for (task of tasks(); track task.id) {
+    @for (task of filteredTasks(); track task.id) {
       <app-task-card [task]="task" (completed)="onCompleted($event)" />
     }
   </div>

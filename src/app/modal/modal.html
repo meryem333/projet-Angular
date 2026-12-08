@@ -1,0 +1,7 @@
+<div class="backdrop">
+  <div class="modal">
+    <h3><ng-content select="[modal-title]" /></h3>
+    <ng-content />
+    <button (click)="closed.emit()">Fermer</button>
+  </div>
+</div>

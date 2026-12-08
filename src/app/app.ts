@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
-import { Header } from './header/header';
-import { TaskList } from './task-list/task-list';
+import { ShopHeader } from './shop-header/shop-header';
 import { Catalogue } from './catalogue/catalogue';
+import { Footer } from './footer/footer';
+import { TaskList } from './task-list/task-list';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, TaskList, Catalogue],
+  imports: [ShopHeader, Catalogue, Footer, TaskList],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

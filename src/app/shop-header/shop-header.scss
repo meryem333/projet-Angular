@@ -1,0 +1,14 @@
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #4a1fb8;
+  color: white;
+}
+
+.cart {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}

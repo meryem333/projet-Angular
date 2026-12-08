@@ -1,0 +1,8 @@
+<header>
+  <h1>Boutique</h1>
+  <div class="cart">
+    <span>🛒 {{ cart.count() }} article(s)</span>
+    <strong>Total : {{ cart.total() | currency:'EUR' }}</strong>
+    <button (click)="cart.clear()">Vider le panier</button>
+  </div>
+</header>

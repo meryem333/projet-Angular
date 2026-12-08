@@ -1,1 +1,8 @@
-<p>task-card works!</p>
+<div class="card" [class.done]="task().done">
+  {{ task().title | uppercase }} - {{ task().dueDate | date:'dd/MM/yyyy' }}
+  @if (task().done) {
+    <span>✔ Terminée</span>
+  } @else {
+    <button (click)="markDone()">Terminer</button>
+  }
+</div>

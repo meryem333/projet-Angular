@@ -1,6 +1,7 @@
 export interface Task {
   id: number;
   title: string;
-  dueDate: string;
   done: boolean;
+  priority: 'low' | 'medium' | 'high';
+  dueDate?: string;
 }
